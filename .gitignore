@@ -1,0 +1,13 @@
+# AI-native SDLC
+.claude/logs/
+.claude/state/
+.claude/settings.local.json
+evals/.runs/
+
+# common
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

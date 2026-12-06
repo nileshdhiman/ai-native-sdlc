@@ -1,0 +1,68 @@
+{
+  "$comment": "Single source of configuration for the AI-native SDLC loop. Filled in by /sdlc-setup. Hooks, scripts and commands read this file.",
+  "project": {
+    "name": "CHANGE-ME",
+    "description": "One line on what this product does."
+  },
+  "commands": {
+    "install": "",
+    "build": "",
+    "test": "",
+    "integrationTest": "",
+    "lint": "",
+    "format": "",
+    "run": "",
+    "healthyOutput": {
+      "build": "",
+      "test": "",
+      "lint": ""
+    }
+  },
+  "paths": {
+    "changes": "changes",
+    "templates": "templates",
+    "evals": "evals/cases",
+    "lessons": "lessons.md",
+    "testGlobs": ["**/test/**", "**/tests/**", "**/__tests__/**", "**/*.test.*", "**/*.spec.*", "**/*_test.*", "**/test_*.*"],
+    "protected": [".github/workflows/**", ".github/CODEOWNERS", ".claude/hooks/**", ".claude/settings.json", "managed-settings/**", "sdlc.config.json", "**/migrations/**"],
+    "generated": ["src/gen/**", "**/dist/**", "**/build/**", "**/*.lock", "package-lock.json"],
+    "secretFiles": [".env", ".env.*", "**/secrets/**", "**/*.pem", "**/*.key", "**/id_rsa*"]
+  },
+  "owners": {
+    "productOwner": "@CHANGE-ME",
+    "techLead": "@CHANGE-ME",
+    "platformEngineer": "@CHANGE-ME",
+    "releaseManager": "@CHANGE-ME",
+    "serviceOwner": "@CHANGE-ME",
+    "securityLead": "@CHANGE-ME",
+    "policyOwners": {
+      "security": "@CHANGE-ME",
+      "compliance": "@CHANGE-ME",
+      "brand-ux": "@CHANGE-ME"
+    }
+  },
+  "gates": {
+    "environments": {
+      "dev": "allow",
+      "staging": "ask",
+      "production": "deny-without-approval"
+    },
+    "releaseApproval": {
+      "envVar": "RELEASE_TICKET",
+      "ticketPattern": "^(CHG|REL)-[0-9]+$",
+      "approvalsDir": "release/approvals"
+    },
+    "maxNitsPerReview": 5,
+    "requireFailingTestFirstForBugs": true
+  },
+  "tracker": {
+    "type": "none",
+    "$types": "none | github | jira | gitlab | youtrack | servicenow",
+    "sourceOfTruth": "repo",
+    "$sourceOfTruth": "repo | tracker | linked",
+    "projectKey": ""
+  },
+  "telemetry": {
+    "hookDecisionLog": ".claude/logs/hook-decisions.jsonl"
+  }
+}

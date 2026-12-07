@@ -5,7 +5,8 @@ argument-hint: "<bug description | ticket id | change-id>"
 
 Fix this bug with the failing-test-first flow: $ARGUMENTS
 
-1. **Understand**: read the report (and the ticket via MCP if an id is given), `lessons.md`, and the relevant code.
+1. **Understand**: read the report (and the ticket via its connector if an id is given, see `tracker-sync`), the
+   Sentry issue and stack trace if one is linked, `lessons.md`, and the relevant code.
 2. **Reproduce as a test**: write the smallest test that reproduces the bug. Run it. Confirm it **fails, and for
    the expected reason** (paste the failure). If it fails for another reason, fix the test until it fails for the
    right one. If you can't reproduce it, stop and report what you tried.

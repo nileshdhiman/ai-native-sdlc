@@ -26,8 +26,14 @@ If `--dry-run` is given, do every step as a read-only survey and only print what
    - `.github/workflows/ci.yml`: replace the placeholder build/test/lint steps with the real commands.
    - The policy skills under `.claude/skills/`: keep the generic rules, add stack-specific ones if obvious, and
      list in your summary which rules need a policy owner to confirm.
-4. **Verify:** run `node scripts/doctor.mjs` and paste its output.
-5. **Print the human checklist** from `docs/adoption-roadmap.md` → "Human checklist", with the items that are
+4. **Connectors** (see `docs/mcp.md`): run `node scripts/mcp.mjs list`. Ask which tracker connector matches the
+   tracker type (Jira + Confluence → `atlassian`, Azure DevOps → `azure-devops`, GitHub Issues → covered by `github`)
+   and which optional connectors the project uses (`figma`, `sentry`, `slack`). The defaults `github`, `playwright`,
+   `context7` stay on unless the human says otherwise. Run `node scripts/mcp.mjs enable <names>` (it asks for
+   confirmation), then print, per connector: env vars to set, plugin commands to run (Slack), and "restart Claude
+   Code, approve the project servers, run `/mcp` and Authenticate". Run `node scripts/mcp.mjs check`.
+5. **Verify:** run `node scripts/doctor.mjs` and paste its output.
+6. **Print the human checklist** from `docs/adoption-roadmap.md` → "Human checklist", with the items that are
    already satisfied ticked, and suggest the first three plays to adopt.
 
 Do not commit unless the human asks. Never invent owners: leave `@CHANGE-ME` where you got no answer.

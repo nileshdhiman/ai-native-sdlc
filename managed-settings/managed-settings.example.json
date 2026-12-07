@@ -7,7 +7,10 @@
   "allowManagedHooksOnly": true,
   "allowManagedMcpServersOnly": true,
   "disableSideloadFlags": true,
-  "strictPluginOnlyCustomization": ["skills", "agents"],
+  "strictPluginOnlyCustomization": [
+    "skills",
+    "agents"
+  ],
   "syncClaudeAiPlugins": false,
   "permissions": {
     "deny": [
@@ -38,18 +41,61 @@
     "autoAllowBashIfSandboxed": false,
     "network": {
       "allowManagedDomainsOnly": true,
-      "allowedDomains": ["github.com", "api.github.com", "registry.npmjs.org", "deploy.example.com"]
+      "allowedDomains": [
+        "github.com",
+        "api.github.com",
+        "registry.npmjs.org",
+        "deploy.example.com",
+        "api.githubcopilot.com",
+        "mcp.atlassian.com",
+        "auth.atlassian.com",
+        "mcp.dev.azure.com",
+        "dev.azure.com",
+        "login.microsoftonline.com",
+        "mcp.context7.com",
+        "mcp.figma.com",
+        "mcp.sentry.dev",
+        "mcp.slack.com"
+      ]
     },
     "filesystem": {
       "allowManagedReadPathsOnly": true
     },
     "credentials": {
-      "files": ["~/.ssh", "~/.aws/credentials"],
-      "envVars": ["GITHUB_TOKEN"]
+      "files": [
+        "~/.ssh",
+        "~/.aws/credentials"
+      ],
+      "envVars": [
+        "GITHUB_TOKEN"
+      ]
     }
   },
   "allowedMcpServers": [
-    { "serverUrl": "https://deploy.example.com/*" }
+    {
+      "serverUrl": "https://deploy.example.com/*"
+    },
+    {
+      "serverUrl": "https://api.githubcopilot.com/mcp/*"
+    },
+    {
+      "serverUrl": "https://mcp.atlassian.com/*"
+    },
+    {
+      "serverUrl": "https://mcp.dev.azure.com/*"
+    },
+    {
+      "serverUrl": "https://mcp.context7.com/*"
+    },
+    {
+      "serverUrl": "https://mcp.figma.com/*"
+    },
+    {
+      "serverUrl": "https://mcp.sentry.dev/*"
+    },
+    {
+      "serverUrl": "https://mcp.slack.com/*"
+    }
   ],
   "hooks": {
     "PreToolUse": [

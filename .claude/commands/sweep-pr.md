@@ -5,6 +5,9 @@ argument-hint: "[PR number] (default: PR for current branch)"
 
 Get PR $ARGUMENTS to green so it waits only on code-owner approval.
 
+Use the GitHub connector (or the Azure DevOps connector when the repo lives there) for PR, thread and check data
+when it's enabled; the `gh` commands below are the fallback.
+
 Loop (max 5 rounds; stop early if nothing changes between rounds):
 1. `gh pr view $ARGUMENTS --json number,headRefName,reviewDecision,statusCheckRollup,url` and
    `gh pr checks $ARGUMENTS`. Collect unresolved review threads

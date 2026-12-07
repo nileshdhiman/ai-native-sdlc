@@ -11,13 +11,14 @@ repos. This folder holds an **example** for a regulated organisation; the repo n
 | `disableAutoMode` | Removes auto mode from Shift+Tab; sessions start in default mode |
 | `allowManagedPermissionRulesOnly` | Only managed allow/deny rules apply (repo/user rules ignored) |
 | `allowManagedHooksOnly` | Only managed hooks run. **Project hooks in `.claude/settings.json` stop running**, so put the release gate here |
-| `allowManagedMcpServersOnly` + `allowedMcpServers` | Only listed MCP servers (e.g. the per-environment deploy server) |
+| `allowManagedMcpServersOnly` + `allowedMcpServers` | Only listed MCP servers: the per-environment deploy server plus the starter's catalog connectors (`mcp/catalog.json`). Remove the ones your org doesn't use. Local stdio servers (Playwright) need a command-based entry; see the Claude Code managed-settings docs |
 | `strictPluginOnlyCustomization: ["skills","agents"]` | Repo `.claude/skills` and `.claude/agents` stop loading; distribute them as an org plugin instead |
 | `sandbox.*` | OS sandbox on, network allowlist, credential files and env vars hidden |
 | `permissions.deny` | e.g. `.env*`, `secrets/**`, `curl`, `wget`, force-push, merge/approve |
 | `requiredMinimumVersion` | Version floor for Claude Code |
 
 ## Gotchas
+- **Connector domains** must also be in `sandbox.network.allowedDomains`, or OAuth sign-in and tool calls fail inside the sandbox. Each connector page in `mcp/` lists its domains.
 - **Exact allow rules.** `Bash(git *)` allows every git subcommand, including ones that run programs; `Bash(git push *)` also allows force-push. Prefer exact rules.
 - **First source wins.** When both the admin console and MDM deliver a key, the admin console's value is used.
 - Admin-console settings don't apply under third-party providers (Bedrock/Vertex/Foundry), and can be edited on unmanaged devices. Use MDM for those.

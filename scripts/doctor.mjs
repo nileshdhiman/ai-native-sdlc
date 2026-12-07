@@ -58,6 +58,15 @@ const v = spawnSync(process.execPath, [join(root, 'evals/run.mjs'), '--validate'
 v.status === 0 ? ok(`${cases.length} eval case(s) valid`) : fail(`eval validation: ${(v.stdout + v.stderr).trim().slice(0, 300)}`);
 if (cases.length < 5) warn(`only ${cases.length} eval case(s): aim for >= 5 real ones (/eval-add)`);
 
+// MCP connectors
+if (existsSync(join(root, 'mcp/catalog.json'))) {
+  const r = spawnSync(process.execPath, [join(root, 'scripts/mcp.mjs'), 'check'], { cwd: root, encoding: 'utf8' });
+  const out = (r.stdout || '').split('\n');
+  if (r.status !== 0) fail(`mcp: ${out.filter((l) => l.startsWith('FAIL')).join('; ') || (r.stderr || '').trim()}`);
+  else ok(`mcp: ${out[0].replace(/^ok\s+/, '')}`);
+  out.filter((l) => l.startsWith('warn')).forEach((l) => warn(`mcp: ${l.replace(/^warn\s+/, '')}`));
+} else warn('mcp/catalog.json missing: no connector catalog');
+
 // Git
 if (has('git rev-parse --is-inside-work-tree')) {
   ok('git repository');

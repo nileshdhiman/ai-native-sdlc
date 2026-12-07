@@ -25,7 +25,7 @@ if (!existsSync(dest)) {
 const INCLUDE = [
   'CLAUDE.md', 'REVIEW.md', 'lessons.md', 'sdlc.config.json',
   '.claude/settings.json', '.claude/commands', '.claude/skills', '.claude/agents', '.claude/hooks',
-  'templates', 'docs', 'changes', 'evals', 'ops', 'scripts', 'managed-settings', 'release',
+  'templates', 'docs', 'changes', 'evals', 'ops', 'scripts', 'managed-settings', 'release', 'mcp', '.mcp.json',
   '.github/workflows', '.github/CODEOWNERS', '.github/pull_request_template.md', '.github/ISSUE_TEMPLATE',
 ];
 const SKIP = [/(^|\/)node_modules\//, /(^|\/)\.claude\/(logs|state)\//, /settings\.local\.json$/];
@@ -66,4 +66,7 @@ if (missing.length) console.log(`  .gitignore: ${dryRun ? 'would add' : 'added'}
 console.log('\nNext: open Claude Code in that repo and run /sdlc-setup.');
 if (skipped.some((s) => ['CLAUDE.md', '.claude/settings.json'].includes(s))) {
   console.log('Note: your existing CLAUDE.md / .claude/settings.json were kept. Merge in the "How we work" section and the hooks block by hand (see docs/hooks.md).');
+}
+if (skipped.includes('.mcp.json')) {
+  console.log('Note: your existing .mcp.json was kept. Add starter connectors with: node scripts/mcp.mjs enable <name> (it merges, keeping your servers).');
 }

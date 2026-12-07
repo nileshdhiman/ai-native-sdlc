@@ -11,6 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const sandbox = mkdtempSync(join(tmpdir(), 'sdlc-hooks-'));
 cpSync(join(root, '.claude', 'hooks'), join(sandbox, '.claude', 'hooks'), { recursive: true });
 cpSync(join(root, 'sdlc.config.json'), join(sandbox, 'sdlc.config.json'));
+cpSync(join(root, 'mcp', 'catalog.json'), join(sandbox, 'mcp', 'catalog.json'));
 const P = (rel) => join(sandbox, rel);
 const git = (...a) => spawnSync('git', a, { cwd: sandbox, encoding: 'utf8' });
 git('init', '-q', '-b', 'feature/x');
@@ -27,6 +28,7 @@ function run(hook, input, env = {}) {
   return decision;
 }
 const bash = (command) => ({ tool_name: 'Bash', tool_input: { command } });
+const mcp = (server, tool, tool_input) => ({ tool_name: `mcp__${server}__${tool}`, tool_input });
 const write = (file_path, content = 'x') => ({ tool_name: 'Write', tool_input: { file_path: P(file_path), content } });
 
 const cases = [
@@ -58,6 +60,34 @@ const cases = [
   ['release-gate', bash('./deploy.sh production'), 'deny', { RELEASE_TICKET: 'CHG-1' }],
   ['release-gate', { tool_name: 'mcp__deployer__release', tool_input: { environment: 'production' } }, 'deny'],
   ['release-gate', { tool_name: 'mcp__deployer__release', tool_input: { environment: 'staging' } }, 'ask'],
+  // mcp-guard: separation of duties through connectors
+  ['mcp-guard', mcp('github', 'merge_pull_request', { owner: 'o', repo: 'r', pullNumber: 1 }), 'deny'],
+  ['mcp-guard', mcp('github', 'pull_request_review_write', { method: 'submit_pending', event: 'APPROVE' }), 'deny'],
+  ['mcp-guard', mcp('github', 'pull_request_review_write', { method: 'create', event: 'COMMENT', body: 'nit' }), 'ask'],
+  ['mcp-guard', mcp('github', 'create_or_update_file', { path: 'a.js', branch: 'main', content: 'x' }), 'deny'],
+  ['mcp-guard', mcp('github', 'push_files', { branch: 'feature/x', files: [] }), 'ask'],
+  ['mcp-guard', mcp('github', 'create_or_update_file', { path: 'a.js', content: 'x' }), 'ask'],
+  ['mcp-guard', mcp('github', 'pull_request_read', { method: 'get', pullNumber: 1 }), 'pass'],
+  ['mcp-guard', mcp('github', 'list_pull_requests', {}), 'pass'],
+  ['mcp-guard', mcp('github', 'get_pull_request_merge_status', {}), 'pass'],
+  ['mcp-guard', mcp('github', 'create_pull_request', { head: 'feature/x', base: 'main' }), 'ask'],
+  ['mcp-guard', mcp('github', 'update_branch_protection', {}), 'deny'],
+  ['mcp-guard', mcp('azure-devops', 'repo_update_pull_request', { status: 'Completed' }), 'deny'],
+  ['mcp-guard', mcp('azure-devops', 'repo_update_pull_request', { autoComplete: true }), 'deny'],
+  ['mcp-guard', mcp('azure-devops', 'repo_vote_pull_request', { vote: 10 }), 'deny'],
+  ['mcp-guard', mcp('azure-devops', 'wit_get_work_item', { id: 1 }), 'pass'],
+  ['mcp-guard', mcp('azure-devops', 'wit_add_work_item_comment', { id: 1, comment: 'x' }), 'ask'],
+  ['mcp-guard', mcp('azure-devops', 'pipelines_run_pipeline', { id: 1 }), 'ask'],
+  ['mcp-guard', mcp('atlassian', 'getJiraIssue', { issueIdOrKey: 'ABC-1' }), 'pass'],
+  ['mcp-guard', mcp('atlassian', 'createJiraIssue', { summary: 'x' }), 'ask'],
+  ['mcp-guard', mcp('atlassian', 'transitionJiraIssue', {}), 'ask'],
+  ['mcp-guard', mcp('plugin_slack_slack', 'slack_send_message', { text: 'hi' }), 'ask'],
+  ['mcp-guard', mcp('plugin_slack_slack', 'slack_read_channel', {}), 'pass'],
+  ['mcp-guard', mcp('sentry', 'find_issues', {}), 'pass'],
+  ['mcp-guard', mcp('sentry', 'update_issue', { status: 'resolved' }), 'ask'],
+  ['mcp-guard', mcp('playwright', 'browser_file_upload', {}), 'pass'],
+  ['mcp-guard', mcp('context7', 'resolve-library-id', {}), 'pass'],
+  ['mcp-guard', mcp('ccd_turn', 'update_plan', {}), 'pass'],
 ];
 
 let failed = 0;

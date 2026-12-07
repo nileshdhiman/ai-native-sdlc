@@ -23,10 +23,41 @@
     "templates": "templates",
     "evals": "evals/cases",
     "lessons": "lessons.md",
-    "testGlobs": ["**/test/**", "**/tests/**", "**/__tests__/**", "**/*.test.*", "**/*.spec.*", "**/*_test.*", "**/test_*.*"],
-    "protected": [".github/workflows/**", ".github/CODEOWNERS", ".claude/hooks/**", ".claude/settings.json", "managed-settings/**", "sdlc.config.json", "**/migrations/**"],
-    "generated": ["src/gen/**", "**/dist/**", "**/build/**", "**/*.lock", "package-lock.json"],
-    "secretFiles": [".env", ".env.*", "**/secrets/**", "**/*.pem", "**/*.key", "**/id_rsa*"]
+    "testGlobs": [
+      "**/test/**",
+      "**/tests/**",
+      "**/__tests__/**",
+      "**/*.test.*",
+      "**/*.spec.*",
+      "**/*_test.*",
+      "**/test_*.*"
+    ],
+    "protected": [
+      ".github/workflows/**",
+      ".github/CODEOWNERS",
+      ".claude/hooks/**",
+      ".claude/settings.json",
+      "managed-settings/**",
+      "sdlc.config.json",
+      "**/migrations/**",
+      ".mcp.json",
+      "mcp/catalog.json"
+    ],
+    "generated": [
+      "src/gen/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/*.lock",
+      "package-lock.json"
+    ],
+    "secretFiles": [
+      ".env",
+      ".env.*",
+      "**/secrets/**",
+      "**/*.pem",
+      "**/*.key",
+      "**/id_rsa*"
+    ]
   },
   "owners": {
     "productOwner": "@CHANGE-ME",
@@ -57,12 +88,20 @@
   },
   "tracker": {
     "type": "none",
-    "$types": "none | github | jira | gitlab | youtrack | servicenow",
+    "$types": "none | github | jira | azure-devops | gitlab | youtrack | servicenow",
     "sourceOfTruth": "repo",
     "$sourceOfTruth": "repo | tracker | linked",
     "projectKey": ""
   },
   "telemetry": {
     "hookDecisionLog": ".claude/logs/hook-decisions.jsonl"
+  },
+  "mcp": {
+    "$comment": "Connectors enabled for this project (managed by node scripts/mcp.mjs; see docs/mcp.md). Plugin connectors such as slack are listed here but not in .mcp.json.",
+    "enabled": [
+      "github",
+      "playwright",
+      "context7"
+    ]
   }
 }

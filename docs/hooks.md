@@ -13,6 +13,7 @@ on Windows, macOS and Linux without bash or WSL. Each reads the tool call as JSO
 | `test-lock.mjs` | PreToolUse edits + `Bash` | During `/fix-bug`, test files are read-only | `paths.testGlobs`; lock via `scripts/test-lock.mjs` |
 | `git-guard.mjs` | PreToolUse `Bash` | No push to main/release branches, no force-push, no `--no-verify`, never approve or merge PRs | n/a (edit the script) |
 | `release-gate.mjs` | PreToolUse `Bash`, `mcp__.*` | dev allow · staging ask · production deny without a committed release-manager approval | `gates.environments`, `gates.releaseApproval` |
+| `mcp-guard.mjs` | PreToolUse `mcp__.*` | For catalog connectors (GitHub, ADO, Jira/Confluence, Figma, Sentry, Slack): deny merge/auto-complete PR, approve review, write to protected branches, change branch protection; ask before other writes; reads pass. See [mcp.md](mcp.md) | `mcp/catalog.json` (`guard: on/off`) |
 | `post-edit-format.mjs` | PostToolUse `Edit\|Write\|MultiEdit` | Formats just the changed file; failures go back to Claude | `commands.format` (`{file}` placeholder) |
 
 ## Unlocking protected paths

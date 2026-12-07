@@ -16,6 +16,8 @@
 /evals/                         @CHANGE-ME-platform-engineer
 /scripts/                       @CHANGE-ME-platform-engineer
 /managed-settings/              @CHANGE-ME-platform-engineer
+/.mcp.json                      @CHANGE-ME-platform-engineer
+/mcp/                           @CHANGE-ME-platform-engineer
 
 # Policy skills: their policy owners
 /.claude/skills/security-policy/    @CHANGE-ME-security-owner

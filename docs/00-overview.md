@@ -70,4 +70,5 @@ dependency order and what "done" looks like for each.
 - [metrics.md](metrics.md) — leading and lagging indicators per play
 - [prompts.md](prompts.md) — the prompt library behind every command
 - [hooks.md](hooks.md) — what each hook enforces and how to extend it
+- [mcp.md](mcp.md) — MCP connectors per stage (GitHub, Jira/Confluence, Azure DevOps, Figma, Playwright, Context7, Sentry, Slack)
 - [ci.md](ci.md) — the GitHub workflows and the secrets they need

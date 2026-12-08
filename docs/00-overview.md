@@ -65,9 +65,11 @@ dependency order and what "done" looks like for each.
 
 ## Other pages
 
+- [reference.md](reference.md) — the complete reference: every stage, hook, skill, connector, script and workflow in one place
 - [roles.md](roles.md) — who owns what (RACI)
 - [governance.md](governance.md) — gates, separation of duties, managed settings, audit
 - [metrics.md](metrics.md) — leading and lagging indicators per play
 - [prompts.md](prompts.md) — the prompt library behind every command
 - [hooks.md](hooks.md) — what each hook enforces and how to extend it
+- [mcp.md](mcp.md) — MCP connectors per stage (GitHub, Jira/Confluence, Azure DevOps, Figma, Playwright, Context7, Sentry, Slack)
 - [ci.md](ci.md) — the GitHub workflows and the secrets they need

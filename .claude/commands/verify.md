@@ -11,7 +11,9 @@ Verify the current work. Optional change id: $ARGUMENTS
 2. If a change id is given, check every requirement in `changes/<id>/plan.md → Proof` has a test that ran and
    passed; list any requirement without proof.
 3. Run `node scripts/check-policy.mjs` and paste the result.
-4. For UI changes: start the app, screenshot the changed screens, compare with the spec/mock, and report differences.
+4. For UI changes: start the app, use the **Playwright** connector to open and screenshot the changed screens (local
+   or dev URLs only, test accounts only), compare with the spec and the **Figma** frame if linked, save screenshots
+   under `changes/<id>/evidence/`, and report differences.
 5. Run the `verifier` subagent for a fresh-context check of the changed behaviour and two neighbouring flows.
 
 Report a table: check | command | result | evidence. Say "verified" only if every row passed. If anything failed,

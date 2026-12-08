@@ -27,7 +27,7 @@ does not pass it. Each stage ends with a committed artifact; the next starts by 
 6. Proof is literal tool output. Requirements are cited by R-number, concerns by C-number.
 7. The agent never pushes to main, force-pushes, approves, merges, or deploys to production (hooks enforce this).
 8. Templates live in `templates/`; config in `sdlc.config.json`; owners in `sdlc.config.json → owners`.
-9. Tracker: obey `tracker.sourceOfTruth` — `repo` (markdown wins), `tracker` (ticket wins, write back via MCP),
+9. Tracker: follow the `tracker-sync` skill (connector per `tracker.type`, see `docs/mcp.md`) and obey `tracker.sourceOfTruth` — `repo` (markdown wins), `tracker` (ticket wins, write back via MCP),
    `linked` (ticket id in artifact header, commit SHA posted to the ticket).
 
 Full docs: `docs/00-overview.md` and one page per stage in `docs/`.

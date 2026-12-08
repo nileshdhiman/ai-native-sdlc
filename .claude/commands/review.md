@@ -5,7 +5,7 @@ argument-hint: "[PR number | branch | (empty = current diff)]"
 
 Review: $ARGUMENTS (empty = the current branch against the default branch).
 
-1. Get the diff (`gh pr diff <n>` for a PR, otherwise `git diff <default>...HEAD`). Find the change id from the PR
+1. Get the diff (the GitHub/Azure DevOps connector or `gh pr diff <n>` for a PR, otherwise `git diff <default>...HEAD`). Find the change id from the PR
    body, branch name or commit messages and read `changes/<id>/intent.md`, `spec.md`, `plan.md`.
 2. Read `REVIEW.md` and follow it exactly: the three passes (Bugs, Security, Compliance), its definition of
    Important, the nit cap, and the "Do not report" list. Apply the `security-policy` and `secure-api-review` skills

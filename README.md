@@ -33,7 +33,7 @@ Copy it into any new project (or drop it into an existing repo). It gives you, o
 | 6 Maintain | `/incident`, `/lessons` | `changes/<id>/intent.md` (incident), `lessons.md` | Service owner triages |
 | any | `/status`, `/metrics` | — | — |
 
-Full walkthrough: [docs/00-overview.md](docs/00-overview.md).
+Full walkthrough: [docs/00-overview.md](docs/00-overview.md). Everything in one place: [docs/reference.md](docs/reference.md).
 
 ## Use it for a new project
 
@@ -62,6 +62,13 @@ Claude Code in that repo and run `/sdlc-setup`.
 **Option C – GitHub template**: push this repo to GitHub, tick *Settings → Template repository*, then use
 *Use this template* for each new project.
 
+## Connectors (MCP)
+
+Ready-to-go MCP connectors for the tools around the loop: **GitHub, Playwright, Context7** on by default; **Jira +
+Confluence** or **Azure DevOps** as the tracker; **Figma, Sentry, Slack** when a project uses them.
+`node scripts/mcp.mjs list | enable | disable | check`, then `/mcp` in Claude Code to sign in.
+Merges, approvals and writes to `main` are blocked through connectors as well. See [docs/mcp.md](docs/mcp.md).
+
 ## Requirements
 
 - Claude Code (CLI, desktop or IDE). Hooks and scripts are **Node.js ≥ 18** (`.mjs`), so they run the same on
@@ -89,6 +96,8 @@ docs/                     the playbook: overview, one page per stage, roles, gov
   hooks/                  Node hook scripts (guardrails and approval gates)
 evals/                    continuous evals for the agent configuration
 ops/                      metric bands, deterministic breach detector, tests
+.mcp.json                 project MCP connectors (default: GitHub, Playwright, Context7)
+mcp/                      connector catalog + one page per connector (Jira/Confluence, Azure DevOps, Figma, Sentry, Slack…)
 scripts/                  install, new-change, policy check, metrics, status
 managed-settings/         example org-level managed settings (deployed by admins, not by the repo)
 .github/                  workflows, CODEOWNERS, PR template, issue templates

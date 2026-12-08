@@ -65,6 +65,7 @@ dependency order and what "done" looks like for each.
 
 ## Other pages
 
+- [reference.md](reference.md) — the complete reference: every stage, hook, skill, connector, script and workflow in one place
 - [roles.md](roles.md) — who owns what (RACI)
 - [governance.md](governance.md) — gates, separation of duties, managed settings, audit
 - [metrics.md](metrics.md) — leading and lagging indicators per play

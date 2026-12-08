@@ -33,7 +33,7 @@ Copy it into any new project (or drop it into an existing repo). It gives you, o
 | 6 Maintain | `/incident`, `/lessons` | `changes/<id>/intent.md` (incident), `lessons.md` | Service owner triages |
 | any | `/status`, `/metrics` | — | — |
 
-Full walkthrough: [docs/00-overview.md](docs/00-overview.md).
+Full walkthrough: [docs/00-overview.md](docs/00-overview.md). Everything in one place: [docs/reference.md](docs/reference.md).
 
 ## Use it for a new project
 

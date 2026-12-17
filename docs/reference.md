@@ -260,6 +260,63 @@ Fresh context, so their verdict is not coloured by how the code was written.
 - **researcher:** read-only explorer that keeps the main context clean.
 - **adversarial-reviewer:** tries to break an artifact and returns CONTINUE or ESCALATE.
 
+### How skills and subagents fit together (the flow)
+A **skill** is a rulebook Claude reads inside your session, so it shares your session's memory. A **subagent** is a
+separate Claude run with its own prompt and tool list. It starts blank, works alone, and only its report comes back.
+
+```
+You type a command -> main Claude does the work
+                        |- reads SKILLS as needed (rules, templates, checklists)   same session, same memory
+                        '- hands a job to a SUBAGENT (separate Claude)             fresh context, report comes back
+```
+
+| | Skill | Subagent |
+|---|---|---|
+| Runs | In your current session | In its own context window |
+| Sees your conversation | Yes | No, so it can judge the work honestly |
+| Enforced | Advisory (hooks and CI back only some rules) | Its tool list is a real limit |
+| Typical job | "Here is how we do X here" | "Go check or look something up, then report" |
+
+#### Each skill: when it loads and an example
+| Skill | Loads when | Example |
+|---|---|---|
+| `intent-writing` | Someone describes an idea or ticket, or `/intent` runs | "Users should vote once" becomes "Problem: repeat votes make results unreliable", not "add a cookie". |
+| `sdlc-loop` | Claude touches `changes/<id>/`, `REVIEW.md`, `lessons.md` or `sdlc.config.json` | Asked to start coding with no `plan.md`, Claude is told to plan first. |
+| `tracker-sync` | A ticket id is mentioned; used by `/intent`, `/spec`, `/build`, `/release`, `/incident` | `/intent PROJ-42` reads the ticket, then comments the `intent.md` link back on it. |
+| `security-policy` | Spec, build or review touches auth, PII, secrets, input, dependencies or logging | A spec that stores an email must say how it is protected and kept out of logs. |
+| `compliance-policy` | `/spec` for anything that stores, moves or deletes user data | "Votes are kept 90 days, then deleted." |
+| `brand-ux` | `/spec` for user-visible changes | Error text is plain, in sentence case, not "Error 500: null reference". |
+| `secure-api-review` | A route, handler or webhook is added or changed (`/spec`, `/review`) | Who may call `POST /api/votes`? Is the body validated? Do responses leak internals? |
+
+#### Each subagent: tools, output and where it is called
+| Subagent | Tools | Returns | Called by |
+|---|---|---|---|
+| `researcher` | Read, Grep, Glob, Bash (read-only commands by instruction) | Answer, evidence as `path:line`, related prior work, unknowns | `/spec`, `/plan`, `/sdlc-setup` |
+| `adversarial-reviewer` | Read, Grep, Glob, Bash (read-only) | Up to 7 findings, then `VERDICT: CONTINUE` or `VERDICT: ESCALATE - reason` | `/spec` (step 4). Its description also covers `/plan` and CI jobs, but `/plan` does not call it by name yet. |
+| `verifier` | Bash, Read, Grep, Glob | What it ran, what it saw, mismatches with `plan.md`, then `VERIFIED` or `NOT VERIFIED`. Never edits or fixes. | `/build`, `/verify` |
+| `code-simplifier` | Bash, Read, Edit, Grep, Glob | A trimmed diff. Runs only if tests are green and must not change behaviour. The only one that edits. | `/build` (tests re-run after) |
+
+#### The flow, command by command
+- **`/intent`:** `intent-writing` shapes the document, then `tracker-sync` reads the ticket and links back.
+- **`/spec`:** `researcher` finds how the code already does things; the policy skills (`security-policy`,
+  `compliance-policy`, `brand-ux`, `secure-api-review`) add their concerns; Claude writes `spec.md`;
+  `adversarial-reviewer` attacks it and valid points are folded in; `tracker-sync` writes links back.
+- **`/plan`:** `researcher` checks the real files; Claude interviews you in plan mode and writes `plan.md`.
+- **`/build`:** Claude implements; `verifier` runs the checks in fresh context; `code-simplifier` trims the diff and
+  tests run again; `tracker-sync` links the PR.
+- **`/verify`:** Claude runs the configured checks, then `verifier` makes an independent check.
+- **`/review`:** `security-policy` and `secure-api-review` drive the review passes.
+
+#### Worked example: "close the poll at 12:00"
+1. `/spec`: the `researcher` reports that time is read with `Date.now()` in `poll.mjs:14`. `security-policy` adds
+   "validate input". `adversarial-reviewer` says no requirement covers the time zone, so Claude adds an open question.
+2. `/build`: Claude writes the code. The `verifier` starts the app and votes at 11:59 and 12:01. It reports
+   "12:01 vote still accepted: NOT VERIFIED". You fix it and the `verifier` then returns VERIFIED.
+3. `code-simplifier` removes a leftover `console.log`, and the tests stay green.
+
+**Limits:** skills are advice, and Claude can still ignore them. Only hooks and CI enforce rules. Subagents cost
+time and tokens, so they run at the gates, not on every step.
+
 ### Continuous evals (`evals/`)
 A tweak to `CLAUDE.md` or a skill can silently make Claude stop running tests. Evals replay real tasks and check
 the outcome.
